@@ -5,6 +5,7 @@ import type { Pokemon } from "./types/general";
 import { useQuery } from "@tanstack/react-query";
 import { Input } from "./components/ui/input";
 import useDebounce from "./hooks/use-debounce";
+import Loading from "./components/common/Loading";
 
 function App() {
   const baseUrl = "https://pokeapi.co/api/v2/pokemon";
@@ -55,7 +56,8 @@ function App() {
       </section>
 
       {isError && <p className="mt-5">Something went wrong</p>}
-      {isPending && <p className="mt-5">Loading...</p>}
+
+      {isPending && <Loading />}
 
       <section className="mt-5 grid lg:grid-cols-4 md:grid-cols-3 grid-cols-1 gap-5">
         {data?.map((pokemon, index) => (
